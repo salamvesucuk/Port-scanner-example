@@ -15,20 +15,20 @@ the_lock = threading.Lock()
 
 start_time = time.time()
 
-def port_scanner():
+def port_scanner(port):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.settimeout(1.0)
         answer = s.connect_ex((target_ip, port))
         if answer == 0:
-            while the_lock:
+            with the_lock:
                 print(f"Port {port} is open")
 
 
 open_ports = []
 
 for port in range(1,101):
-    worker = threading.Thread(target= port_scanner, args(port,))
-    open_port.append(worker)
+    worker = threading.Thread(target= port_scanner, args=(port,))
+    open_ports.append(worker)
     worker.start()
 
 for worker in open_ports:
