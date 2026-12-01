@@ -1,24 +1,33 @@
 import socket
+import threading
+import time
 
 print("Port scanner example")
 
 target_url = "scanme.nmap.org"
-target_ip = socket.gethostbyname(target_url)
+try:
+    target_ip = socket.gethostbyname(target_url)
+except socket.gaierror:
+    print("Connection error")
+    
+the_lock = threading.Lock()
 
-critic_ports = [21,22,25,80,443,8080]
-for port in critic_ports:
-    try: 
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-                answer = s.connect_ex((target_ip, port))
+start_time = time.Time()
 
-                if answer == 0:
-                    print(f"Port {port} is open")
-                else:
-                    print(f"Port {port} is closed or filtered")
-
-    except socket.error:
-        print("connection error")
+def port_scanner():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(1.0)
+        answer = s.connect_ex((target_ip, port))
+        if answer == 0:
+            while the_lock:
+                print(f"Port {port} is open")
 
 
-
+open_ports = []
+worker = threading.Thread(target= port_scanner, args(port,))
+worker.start()
+if answer == 0:
+    open_ports.append(worker)
+for worker in open_ports:
+    worker.join()
     
