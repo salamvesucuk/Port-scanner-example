@@ -1,3 +1,3 @@
-# Port-scanner-example
+# Port-scanner-example with Threading
 This is a simple Port scanner.
 copy paste it and see what happens...
